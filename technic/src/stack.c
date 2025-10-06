@@ -35,7 +35,7 @@ int stack_empty (StackT const *stack_ptr);
 void stack_print(StackT const *stack_ptr, void (*print_func)(void const *elem_ptr));
 
 //-----------------detail--------------------------------------
-int stack_resize_if_need(StackT *stack_ptr);
+int stack_resize_if_need_(StackT *stack_ptr);
 //-------------------------------------------------------------
 
 
@@ -77,7 +77,7 @@ int stack_push (StackT *stack_ptr, const void *elem_ptr)
     assert(stack_ptr);
     assert(elem_ptr);
 
-    FUNC_VERIFY(stack_resize_if_need(stack_ptr));
+    FUNC_VERIFY(stack_resize_if_need_(stack_ptr));
 
     if (!memcpy((char*)stack_ptr->data + stack_ptr->size * stack_ptr->elem_size, elem_ptr, stack_ptr->elem_size))
         return FUNC_FAIL;
@@ -101,7 +101,7 @@ int stack_pop (StackT *stack_ptr, void *elem_ptr)
     FUNC_VERIFY(stack_top(stack_ptr, elem_ptr));
     --stack_ptr->size;
 
-    FUNC_VERIFY(stack_resize_if_need(stack_ptr));
+    FUNC_VERIFY(stack_resize_if_need_(stack_ptr));
 
     return FUNC_OK;
 }
@@ -148,7 +148,7 @@ void stack_print(StackT const *stack_ptr, void (*print_func)(void const *elem_pt
 }
 
 
-int stack_resize_if_need (StackT *stack_ptr)
+int stack_resize_if_need_ (StackT *stack_ptr)
 {
     assert(stack_ptr);
 
@@ -174,16 +174,16 @@ int stack_resize_if_need (StackT *stack_ptr)
 }
 
 
-// static void print_double(void const *st) {
-//    printf("%lf", *(double *)st);
-// }
+static void print_double(void const *st) {
+   printf("%lf", *(double *)st);
+}
 
-// int main() {
-//     struct stack *st = stack_new(sizeof (double));
-//     for (int i = 0; i < 10; i++) {
-//         double tmp = i * i;
-//         stack_push(st, &tmp);
-//     }
-//     stack_print(st, print_double);
-//     st = stack_delete(st);
-// }
+int main() {
+    struct stack *st = stack_new(sizeof (double));
+    for (int i = 0; i < 10; i++) {
+        double tmp = i * i;
+        stack_push(st, &tmp);
+    }
+    stack_print(st, print_double);
+    st = stack_delete(st);
+}
