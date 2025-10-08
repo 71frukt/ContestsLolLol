@@ -206,18 +206,18 @@ size_t vector_size(const VectorT* vector_ptr)
 }
 
 
-// static void print_int(const void *data)
-// {
-//     printf("%d", *(const int *)data);
-// }
+static void print_int(const void *data)
+{
+    printf("%d", *(const int *)data);
+}
 
-// int main()
-// {
-//     VectorT *vector_ptr = vector_new(10, sizeof(int));
+int main()
+{
+    VectorT *vector_ptr = vector_new(10, sizeof(int));
 
-//     for (size_t i = 0; i < 10; i++)
-//         vector_set(vector_ptr, i, &i);
+    for (size_t i = 0; i < 10; i++)
+        vector_set(vector_ptr, i, &i);
 
-//     vector_print(vector_ptr, print_int);
-//     vector_ptr = vector_delete(vector_ptr);
-// }
+    vector_print(vector_ptr, print_int);
+    vector_ptr = vector_delete(vector_ptr);
+}
